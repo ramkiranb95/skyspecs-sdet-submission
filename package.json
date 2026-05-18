@@ -1,0 +1,40 @@
+{
+  "name": "skyspecs",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test:all": "npx playwright test",
+    "test:ui": "npx playwright test --project=e2e",
+    "test:api": "npx playwright test --project=api",
+    "test:graphql": "npx playwright test --project=graphql",
+    "test:security": "npx playwright test tests/api/security.api.spec.js --project=api",
+    "test:perf": "npx playwright test tests/api/performance.api.spec.js --project=api",
+    "test:smoke": "npx playwright test --grep @smoke",
+    "test:sanity": "npx playwright test --grep @sanity",
+    "test:regression": "npx playwright test --grep @regression",
+    "report": "npx playwright show-report",
+    "allure:generate": "allure generate allure-results --clean -o docs/Deliverables/reports/allure-report",
+    "allure:open": "allure open docs/Deliverables/reports/allure-report",
+    "allure:serve": "allure serve allure-results",
+    "test:ux": "npx playwright test tests/e2e/ux.spec.js --project=e2e",
+    "test:firefox": "npx playwright test --project=e2e-firefox"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.3",
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.8.0",
+    "allure-commandline": "^2.41.0",
+    "allure-playwright": "^3.8.0",
+    "pixelmatch": "^7.2.0",
+    "pngjs": "^7.0.0",
+    "zod": "^3.25.76"
+  }
+}

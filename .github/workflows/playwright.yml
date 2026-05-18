@@ -1,0 +1,323 @@
+name: Playwright Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+env:
+  NODE_VERSION: '20'
+
+jobs:
+  # ─── Smoke gate — runs on every commit, no browser ──────────────────────────
+  smoke:
+    name: Smoke (@smoke tag)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers (Chromium only)
+        run: npx playwright install chromium --with-deps
+
+      - name: Start application stack
+        run: docker compose up -d
+
+      - name: Wait for backend healthz
+        run: |
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:4000/api/healthz; then
+              echo "Backend healthy"
+              break
+            fi
+            echo "Waiting... ($i/30)"
+            sleep 2
+          done
+
+      - name: Generate auth state
+        run: node fixtures/auth.fixture.js
+
+      - name: Run smoke tests
+        run: npx playwright test --grep @smoke --project=e2e --project=api
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: smoke-report
+          path: playwright-report/
+          retention-days: 7
+
+      - name: Stop application stack
+        if: always()
+        run: docker compose down
+
+  # ─── API + GraphQL — no browser, fast, fully parallel ───────────────────────
+  test-api:
+    name: API + GraphQL tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: smoke
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Start application stack
+        run: docker compose up -d
+
+      - name: Wait for backend healthz
+        run: |
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:4000/api/healthz; then
+              echo "Backend healthy"
+              break
+            fi
+            echo "Waiting... ($i/30)"
+            sleep 2
+          done
+
+      - name: Generate auth state
+        run: node fixtures/auth.fixture.js
+
+      - name: Run API tests
+        run: npx playwright test --project=api
+
+      - name: Run GraphQL tests
+        run: npx playwright test --project=graphql
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: api-report
+          path: playwright-report/
+          retention-days: 14
+
+      - name: Stop application stack
+        if: always()
+        run: docker compose down
+
+  # ─── E2E Chrome — depends on API passing ────────────────────────────────────
+  test-e2e-chrome:
+    name: E2E tests (Chrome)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: test-api
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers (Chromium)
+        run: npx playwright install chromium --with-deps
+
+      - name: Start application stack
+        run: docker compose up -d
+
+      - name: Wait for backend healthz
+        run: |
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:4000/api/healthz; then
+              echo "Backend healthy"
+              break
+            fi
+            echo "Waiting... ($i/30)"
+            sleep 2
+          done
+
+      - name: Wait for frontend
+        run: |
+          for i in $(seq 1 20); do
+            if curl -sf http://localhost:3000; then
+              echo "Frontend healthy"
+              break
+            fi
+            echo "Waiting for frontend... ($i/20)"
+            sleep 3
+          done
+
+      - name: Generate auth state
+        run: node fixtures/auth.fixture.js
+
+      - name: Run E2E tests (Chrome)
+        run: npx playwright test --project=e2e
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: e2e-chrome-report
+          path: playwright-report/
+          retention-days: 14
+
+      - name: Stop application stack
+        if: always()
+        run: docker compose down
+
+  # ─── E2E Firefox — cross-browser parity ─────────────────────────────────────
+  test-e2e-firefox:
+    name: E2E tests (Firefox)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: test-api
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers (Firefox)
+        run: npx playwright install firefox --with-deps
+
+      - name: Start application stack
+        run: docker compose up -d
+
+      - name: Wait for backend healthz
+        run: |
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:4000/api/healthz; then
+              echo "Backend healthy"
+              break
+            fi
+            echo "Waiting... ($i/30)"
+            sleep 2
+          done
+
+      - name: Wait for frontend
+        run: |
+          for i in $(seq 1 20); do
+            if curl -sf http://localhost:3000; then
+              echo "Frontend healthy"
+              break
+            fi
+            echo "Waiting for frontend... ($i/20)"
+            sleep 3
+          done
+
+      - name: Generate auth state
+        run: node fixtures/auth.fixture.js
+
+      - name: Run E2E tests (Firefox)
+        run: npx playwright test --project=e2e-firefox
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: e2e-firefox-report
+          path: playwright-report/
+          retention-days: 14
+
+      - name: Stop application stack
+        if: always()
+        run: docker compose down
+
+  # ─── UX tests — axe accessibility + visual regression + text consistency ────
+  test-ux:
+    name: UX tests (accessibility + visual + text)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    needs: test-api
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers (Chromium)
+        run: npx playwright install chromium --with-deps
+
+      - name: Restore visual baselines cache
+        uses: actions/cache@v4
+        with:
+          path: test-data/visual-baselines
+          key: visual-baselines-${{ hashFiles('tests/e2e/ux.spec.js') }}
+          restore-keys: |
+            visual-baselines-
+
+      - name: Start application stack
+        run: docker compose up -d
+
+      - name: Wait for backend healthz
+        run: |
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:4000/api/healthz; then
+              echo "Backend healthy"
+              break
+            fi
+            echo "Waiting... ($i/30)"
+            sleep 2
+          done
+
+      - name: Wait for frontend
+        run: |
+          for i in $(seq 1 20); do
+            if curl -sf http://localhost:3000; then
+              echo "Frontend healthy"
+              break
+            fi
+            echo "Waiting for frontend... ($i/20)"
+            sleep 3
+          done
+
+      - name: Generate auth state
+        run: node fixtures/auth.fixture.js
+
+      - name: Run UX tests
+        run: npx playwright test tests/e2e/ux.spec.js --project=e2e
+
+      - name: Save visual baselines cache
+        uses: actions/cache@v4
+        if: success()
+        with:
+          path: test-data/visual-baselines
+          key: visual-baselines-${{ hashFiles('tests/e2e/ux.spec.js') }}
+
+      - name: Upload visual diff failures
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: visual-diff-failures
+          path: |
+            test-data/visual-baselines/**/*_actual_FAIL.png
+            test-data/visual-baselines/**/*_diff_FAIL.png
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: ux-report
+          path: playwright-report/
+          retention-days: 14
+
+      - name: Stop application stack
+        if: always()
+        run: docker compose down

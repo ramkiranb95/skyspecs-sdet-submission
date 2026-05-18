@@ -1,0 +1,75 @@
+- generic [ref=e22]:
+  - navigation [ref=e23]:
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+        - generic [ref=e27]: TurbineOps
+        - generic [ref=e28]:
+          - link "Turbines" [ref=e29] [cursor=pointer]:
+            - /url: /turbines
+          - link "Inspections" [ref=e30] [cursor=pointer]:
+            - /url: /inspections
+          - link "Repair Plans" [ref=e31] [cursor=pointer]:
+            - /url: /repair-plans
+          - link "Admin" [ref=e32] [cursor=pointer]:
+            - /url: /admin
+      - generic [ref=e33]:
+        - generic [ref=e34]: Admin
+        - generic [ref=e35]: ADMIN
+        - button "Logout" [ref=e36] [cursor=pointer]
+  - main [ref=e37]:
+    - generic [ref=e38]:
+      - heading "Turbines" [level=1] [ref=e39]
+      - button "+ Add Turbine" [ref=e41] [cursor=pointer]
+    - table [ref=e43]:
+      - rowgroup [ref=e44]:
+        - row "Name Manufacturer MW Rating Location (lat, lng) Actions" [ref=e45]:
+          - columnheader "Name" [ref=e46]
+          - columnheader "Manufacturer" [ref=e47]
+          - columnheader "MW Rating" [ref=e48]
+          - columnheader "Location (lat, lng)" [ref=e49]
+          - columnheader "Actions" [ref=e50]
+      - rowgroup [ref=e51]:
+        - row "Test SkySpecs 55 MW 2324.342, 23432.34 Edit Delete" [ref=e52]:
+          - cell "Test" [ref=e53]:
+            - button "Test" [ref=e54] [cursor=pointer]
+          - cell "SkySpecs" [ref=e55]
+          - cell "55 MW" [ref=e56]
+          - cell "2324.342, 23432.34" [ref=e57]
+          - cell "Edit Delete" [ref=e58]:
+            - generic [ref=e59]:
+              - button "Edit" [active] [ref=e60] [cursor=pointer]
+              - button "Delete" [ref=e61] [cursor=pointer]
+        - row "T-1000 SkyGen 2.5 MW 12.98, 77.59 Edit Delete" [ref=e62]:
+          - cell "T-1000" [ref=e63]:
+            - button "T-1000" [ref=e64] [cursor=pointer]
+          - cell "SkyGen" [ref=e65]
+          - cell "2.5 MW" [ref=e66]
+          - cell "12.98, 77.59" [ref=e67]
+          - cell "Edit Delete" [ref=e68]:
+            - generic [ref=e69]:
+              - button "Edit" [ref=e70] [cursor=pointer]
+              - button "Delete" [ref=e71] [cursor=pointer]
+    - generic [ref=e101]:
+      - generic [ref=e102]:
+        - heading "Edit Turbine" [level=2] [ref=e103]
+        - button "×" [ref=e104] [cursor=pointer]
+      - generic [ref=e106]:
+        - generic [ref=e107]:
+          - generic [ref=e108]: Name *
+          - textbox [ref=e109]: Test
+        - generic [ref=e110]:
+          - generic [ref=e111]: Manufacturer
+          - textbox [ref=e112]: SkySpecs
+        - generic [ref=e113]:
+          - generic [ref=e114]: MW Rating
+          - spinbutton [ref=e115]: "55"
+        - generic [ref=e116]:
+          - generic [ref=e117]:
+            - generic [ref=e118]: Latitude
+            - spinbutton [ref=e119]: "2324.342"
+          - generic [ref=e120]:
+            - generic [ref=e121]: Longitude
+            - spinbutton [ref=e122]: "23432.34"
+        - generic [ref=e123]:
+          - button "Cancel" [ref=e124] [cursor=pointer]
+          - button "Save" [ref=e125] [cursor=pointer]

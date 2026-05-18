@@ -1,0 +1,537 @@
+{
+  "info": {
+    "name": "TurbineOps Lite",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000/api" },
+    { "key": "token", "value": "" },
+    { "key": "turbineId", "value": "seed-turbine" },
+    { "key": "inspectionId", "value": "" },
+    { "key": "findingId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/healthz"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login - Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.access_token) pm.collectionVariables.set('token', res.access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"admin123\"\n}" }
+          }
+        },
+        {
+          "name": "Login - Engineer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.access_token) pm.collectionVariables.set('token', res.access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"eng@example.com\",\n  \"password\": \"engineer123\"\n}" }
+          }
+        },
+        {
+          "name": "Login - Viewer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.access_token) pm.collectionVariables.set('token', res.access_token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"viewer@example.com\",\n  \"password\": \"viewer123\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Turbines",
+      "item": [
+        {
+          "name": "List All Turbines",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/turbines"
+          }
+        },
+        {
+          "name": "Get Turbine by ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/turbines/{{turbineId}}"
+          }
+        },
+        {
+          "name": "Create Turbine",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.id) pm.collectionVariables.set('turbineId', res.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/turbines",
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"T-2000\",\n  \"manufacturer\": \"WindCo\",\n  \"mwRating\": 3.5,\n  \"lat\": 13.08,\n  \"lng\": 80.27\n}" }
+          }
+        },
+        {
+          "name": "Update Turbine",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/turbines/{{turbineId}}",
+            "body": { "mode": "raw", "raw": "{\n  \"mwRating\": 3.0\n}" }
+          }
+        },
+        {
+          "name": "Delete Turbine",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/turbines/{{turbineId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inspections",
+      "item": [
+        {
+          "name": "List Inspections",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/inspections",
+              "host": ["{{baseUrl}}"],
+              "path": ["inspections"]
+            }
+          }
+        },
+        {
+          "name": "List Inspections - Filter by date range",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/inspections?dateFrom=2024-01-01&dateTo=2024-12-31",
+              "host": ["{{baseUrl}}"],
+              "path": ["inspections"],
+              "query": [
+                { "key": "dateFrom", "value": "2024-01-01" },
+                { "key": "dateTo", "value": "2024-12-31" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Inspections - Filter by turbine",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/inspections?turbineId={{turbineId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["inspections"],
+              "query": [{ "key": "turbineId", "value": "{{turbineId}}" }]
+            }
+          }
+        },
+        {
+          "name": "List Inspections - Filter by dataSource",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/inspections?dataSource=DRONE",
+              "host": ["{{baseUrl}}"],
+              "path": ["inspections"],
+              "query": [{ "key": "dataSource", "value": "DRONE" }]
+            }
+          }
+        },
+        {
+          "name": "Get Inspection by ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/inspections/{{inspectionId}}"
+          }
+        },
+        {
+          "name": "Create Inspection",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.id) pm.collectionVariables.set('inspectionId', res.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/inspections",
+            "body": { "mode": "raw", "raw": "{\n  \"date\": \"2024-06-01\",\n  \"inspectorName\": \"John Doe\",\n  \"dataSource\": \"DRONE\",\n  \"rawPackageUrl\": \"https://storage.example.com/pkg.zip\",\n  \"turbineId\": \"{{turbineId}}\"\n}" }
+          }
+        },
+        {
+          "name": "Create Inspection - Duplicate (expect 409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/inspections",
+            "body": { "mode": "raw", "raw": "{\n  \"date\": \"2024-06-01\",\n  \"inspectorName\": \"Jane Doe\",\n  \"dataSource\": \"MANUAL\",\n  \"turbineId\": \"{{turbineId}}\"\n}" }
+          }
+        },
+        {
+          "name": "Update Inspection",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/inspections/{{inspectionId}}",
+            "body": { "mode": "raw", "raw": "{\n  \"inspectorName\": \"Jane Smith\"\n}" }
+          }
+        },
+        {
+          "name": "Delete Inspection",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/inspections/{{inspectionId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Findings",
+      "item": [
+        {
+          "name": "List Findings for Inspection",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/inspections/{{inspectionId}}/findings"
+          }
+        },
+        {
+          "name": "List Findings - Text Search on Notes",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/inspections/{{inspectionId}}/findings?search=crack",
+              "host": ["{{baseUrl}}"],
+              "path": ["inspections", "{{inspectionId}}", "findings"],
+              "query": [{ "key": "search", "value": "crack" }]
+            }
+          }
+        },
+        {
+          "name": "Create Finding (valid)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.id) pm.collectionVariables.set('findingId', res.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/inspections/{{inspectionId}}/findings",
+            "body": { "mode": "raw", "raw": "{\n  \"category\": \"BLADE_DAMAGE\",\n  \"severity\": 4,\n  \"estimatedCost\": 5000,\n  \"notes\": \"crack found on leading edge\"\n}" }
+          }
+        },
+        {
+          "name": "Create Finding - Rule Violation (expect 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/inspections/{{inspectionId}}/findings",
+            "body": { "mode": "raw", "raw": "{\n  \"category\": \"BLADE_DAMAGE\",\n  \"severity\": 2,\n  \"estimatedCost\": 3000,\n  \"notes\": \"crack detected\"\n}" }
+          }
+        },
+        {
+          "name": "Create Finding - LIGHTNING",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/inspections/{{inspectionId}}/findings",
+            "body": { "mode": "raw", "raw": "{\n  \"category\": \"LIGHTNING\",\n  \"severity\": 5,\n  \"estimatedCost\": 12000,\n  \"notes\": \"Lightning strike on nacelle\"\n}" }
+          }
+        },
+        {
+          "name": "Update Finding",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/findings/{{findingId}}",
+            "body": { "mode": "raw", "raw": "{\n  \"estimatedCost\": 6000\n}" }
+          }
+        },
+        {
+          "name": "Delete Finding",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/findings/{{findingId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Repair Plans",
+      "item": [
+        {
+          "name": "SSE - Connect to Events Stream",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "text/event-stream" }],
+            "url": "{{baseUrl}}/events"
+          }
+        },
+        {
+          "name": "Generate Repair Plan",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/repair-plans/{{inspectionId}}/generate"
+          }
+        },
+        {
+          "name": "Get Repair Plan",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/repair-plans/{{inspectionId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "GraphQL",
+      "item": [
+        {
+          "name": "Query - All Turbines",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "http://localhost:4000/graphql",
+            "body": { "mode": "raw", "raw": "{\n  \"query\": \"query { turbines { id name manufacturer mwRating lat lng } }\"\n}" }
+          }
+        },
+        {
+          "name": "Query - Single Turbine",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "http://localhost:4000/graphql",
+            "body": { "mode": "raw", "raw": "{\n  \"query\": \"query GetTurbine($id: ID!) { turbine(id: $id) { id name manufacturer mwRating lat lng } }\",\n  \"variables\": { \"id\": \"{{turbineId}}\" }\n}" }
+          }
+        },
+        {
+          "name": "Mutation - Create Turbine",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "http://localhost:4000/graphql",
+            "body": { "mode": "raw", "raw": "{\n  \"query\": \"mutation CreateTurbine($input: CreateTurbineDto!) { createTurbine(input: $input) { id name manufacturer mwRating } }\",\n  \"variables\": { \"input\": { \"name\": \"T-3000\", \"manufacturer\": \"AirGen\", \"mwRating\": 4.0, \"lat\": 19.07, \"lng\": 72.87 } }\n}" }
+          }
+        },
+        {
+          "name": "Query - All Inspections",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "http://localhost:4000/graphql",
+            "body": { "mode": "raw", "raw": "{\n  \"query\": \"query { inspections { id date inspectorName dataSource turbineId } }\"\n}" }
+          }
+        },
+        {
+          "name": "Query - Inspections with Filter",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "http://localhost:4000/graphql",
+            "body": { "mode": "raw", "raw": "{\n  \"query\": \"query FilterInspections($filter: FilterInspectionDto!) { inspections(filter: $filter) { id date dataSource turbineId } }\",\n  \"variables\": { \"filter\": { \"turbineId\": \"{{turbineId}}\", \"dataSource\": \"DRONE\" } }\n}" }
+          }
+        },
+        {
+          "name": "Mutation - Create Inspection",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "http://localhost:4000/graphql",
+            "body": { "mode": "raw", "raw": "{\n  \"query\": \"mutation CreateInspection($input: CreateInspectionDto!) { createInspection(input: $input) { id date dataSource turbineId } }\",\n  \"variables\": { \"input\": { \"date\": \"2024-07-15\", \"inspectorName\": \"Alice\", \"dataSource\": \"MANUAL\", \"turbineId\": \"{{turbineId}}\" } }\n}" }
+          }
+        },
+        {
+          "name": "Query - Findings for Inspection",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "http://localhost:4000/graphql",
+            "body": { "mode": "raw", "raw": "{\n  \"query\": \"query GetFindings($inspectionId: ID!) { findings(inspectionId: $inspectionId) { id category severity estimatedCost notes } }\",\n  \"variables\": { \"inspectionId\": \"{{inspectionId}}\" }\n}" }
+          }
+        },
+        {
+          "name": "Query - Findings Text Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "http://localhost:4000/graphql",
+            "body": { "mode": "raw", "raw": "{\n  \"query\": \"query SearchFindings($inspectionId: ID!, $search: String) { findings(inspectionId: $inspectionId, search: $search) { id category severity notes } }\",\n  \"variables\": { \"inspectionId\": \"{{inspectionId}}\", \"search\": \"crack\" }\n}" }
+          }
+        },
+        {
+          "name": "Mutation - Create Finding",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "http://localhost:4000/graphql",
+            "body": { "mode": "raw", "raw": "{\n  \"query\": \"mutation CreateFinding($input: CreateFindingDto!) { createFinding(input: $input) { id category severity estimatedCost notes } }\",\n  \"variables\": { \"input\": { \"category\": \"EROSION\", \"severity\": 3, \"estimatedCost\": 2000, \"notes\": \"surface erosion\", \"inspectionId\": \"{{inspectionId}}\" } }\n}" }
+          }
+        },
+        {
+          "name": "Mutation - Generate Repair Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "http://localhost:4000/graphql",
+            "body": { "mode": "raw", "raw": "{\n  \"query\": \"mutation GenerateRepairPlan($inspectionId: ID!) { generateRepairPlan(inspectionId: $inspectionId) { id priority totalEstimatedCost createdAt } }\",\n  \"variables\": { \"inspectionId\": \"{{inspectionId}}\" }\n}" }
+          }
+        },
+        {
+          "name": "Query - Get Repair Plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "http://localhost:4000/graphql",
+            "body": { "mode": "raw", "raw": "{\n  \"query\": \"query GetRepairPlan($inspectionId: ID!) { repairPlan(inspectionId: $inspectionId) { id priority totalEstimatedCost createdAt } }\",\n  \"variables\": { \"inspectionId\": \"{{inspectionId}}\" }\n}" }
+          }
+        }
+      ]
+    }
+  ]
+}

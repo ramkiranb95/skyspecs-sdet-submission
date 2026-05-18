@@ -1,0 +1,124 @@
+- generic [ref=e93]:
+  - navigation [ref=e94]:
+    - generic [ref=e96]:
+      - generic [ref=e97]:
+        - generic [ref=e98]: TurbineOps
+        - generic [ref=e99]:
+          - link "Turbines" [ref=e100] [cursor=pointer]:
+            - /url: /turbines
+          - link "Inspections" [ref=e101] [cursor=pointer]:
+            - /url: /inspections
+          - link "Repair Plans" [ref=e102] [cursor=pointer]:
+            - /url: /repair-plans
+          - link "Admin" [ref=e103] [cursor=pointer]:
+            - /url: /admin
+      - generic [ref=e104]:
+        - generic [ref=e105]: Admin
+        - generic [ref=e106]: ADMIN
+        - button "Logout" [ref=e107] [cursor=pointer]
+  - main [ref=e108]:
+    - generic [ref=e109]:
+      - link "Inspections" [ref=e110] [cursor=pointer]:
+        - /url: /inspections
+      - text: ›17/05/2026
+    - generic [ref=e111]:
+      - heading "Inspection — 17/05/2026" [level=1] [ref=e112]
+      - generic [ref=e113]:
+        - generic [ref=e114]:
+          - text: Turbine
+          - paragraph [ref=e115]: Test
+        - generic [ref=e116]:
+          - text: Inspector
+          - paragraph [ref=e117]: Joe
+        - generic [ref=e118]:
+          - text: Data Source
+          - paragraph [ref=e119]:
+            - generic [ref=e120]: MANUAL
+        - generic [ref=e121]:
+          - text: Raw Package
+          - paragraph [ref=e122]: —
+    - generic [ref=e123]:
+      - generic [ref=e124]:
+        - heading "Findings (2)" [level=2] [ref=e125]
+        - button "+ Add Finding" [active] [ref=e126] [cursor=pointer]
+      - generic [ref=e127]:
+        - textbox "Search notes…" [ref=e128]
+        - button "Search" [ref=e129] [cursor=pointer]
+      - table [ref=e131]:
+        - rowgroup [ref=e132]:
+          - row "Category Severity Est. Cost Notes Actions" [ref=e133]:
+            - columnheader "Category" [ref=e134]
+            - columnheader "Severity" [ref=e135]
+            - columnheader "Est. Cost" [ref=e136]
+            - columnheader "Notes" [ref=e137]
+            - columnheader "Actions" [ref=e138]
+        - rowgroup [ref=e139]:
+          - row "LIGHTNING 1/5 $34 — Edit Delete" [ref=e140]:
+            - cell "LIGHTNING" [ref=e141]:
+              - generic [ref=e142]: LIGHTNING
+            - cell "1/5" [ref=e143]:
+              - generic [ref=e144]: 1/5
+            - cell "$34" [ref=e145]
+            - cell "—" [ref=e146]
+            - cell "Edit Delete" [ref=e147]:
+              - generic [ref=e148]:
+                - button "Edit" [ref=e149] [cursor=pointer]
+                - button "Delete" [ref=e150] [cursor=pointer]
+          - row "BLADE_DAMAGE 5/5 $32,322,332 32eq Edit Delete" [ref=e151]:
+            - cell "BLADE_DAMAGE" [ref=e152]:
+              - generic [ref=e153]: BLADE_DAMAGE
+            - cell "5/5" [ref=e154]:
+              - generic [ref=e155]: 5/5
+            - cell "$32,322,332" [ref=e156]
+            - cell "32eq" [ref=e157]
+            - cell "Edit Delete" [ref=e158]:
+              - generic [ref=e159]:
+                - button "Edit" [ref=e160] [cursor=pointer]
+                - button "Delete" [ref=e161] [cursor=pointer]
+    - generic [ref=e162]:
+      - generic [ref=e163]:
+        - heading "Repair Plan" [level=2] [ref=e164]
+        - button "Regenerate Plan" [ref=e165] [cursor=pointer]
+      - generic [ref=e166]:
+        - generic [ref=e167]:
+          - generic [ref=e168]: HIGH
+          - generic [ref=e169]:
+            - text: "Total Cost:"
+            - strong [ref=e170]: $32,322,366
+          - generic [ref=e171]: Generated 16/05/2026, 12:05:27
+        - generic [ref=e172]:
+          - paragraph [ref=e173]: Findings Snapshot
+          - generic [ref=e174]:
+            - generic [ref=e175]:
+              - generic [ref=e176]: BLADE_DAMAGE
+              - generic [ref=e177]: 5/5
+              - generic [ref=e178]: $32,322,332
+              - generic [ref=e179]: 32eq
+            - generic [ref=e180]:
+              - generic [ref=e181]: LIGHTNING
+              - generic [ref=e182]: 1/5
+              - generic [ref=e183]: $34
+    - generic [ref=e186]:
+      - generic [ref=e187]:
+        - heading "Add Finding" [level=2] [ref=e188]
+        - button "×" [ref=e189] [cursor=pointer]
+      - generic [ref=e191]:
+        - generic [ref=e192]:
+          - generic [ref=e193]: Category
+          - combobox [ref=e194]:
+            - option "BLADE_DAMAGE" [selected]
+            - option "LIGHTNING"
+            - option "EROSION"
+            - option "UNKNOWN"
+        - generic [ref=e195]:
+          - generic [ref=e196]: Severity (1–5)
+          - spinbutton [ref=e197]: "1"
+        - generic [ref=e198]:
+          - generic [ref=e199]: Estimated Cost ($) *
+          - spinbutton [ref=e200]
+        - generic [ref=e201]:
+          - generic [ref=e202]: Notes
+          - textbox [ref=e203]
+        - generic [ref=e204]:
+          - button "Cancel" [ref=e205] [cursor=pointer]
+          - button "Save" [ref=e206] [cursor=pointer]

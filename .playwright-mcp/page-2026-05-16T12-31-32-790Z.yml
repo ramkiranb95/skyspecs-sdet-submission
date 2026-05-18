@@ -1,0 +1,97 @@
+- generic [ref=e3]:
+  - navigation [ref=e4]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - generic [ref=e8]: TurbineOps
+        - generic [ref=e9]:
+          - link "Turbines" [ref=e10] [cursor=pointer]:
+            - /url: /turbines
+          - link "Inspections" [ref=e11] [cursor=pointer]:
+            - /url: /inspections
+          - link "Repair Plans" [ref=e12] [cursor=pointer]:
+            - /url: /repair-plans
+          - link "Admin" [ref=e13] [cursor=pointer]:
+            - /url: /admin
+      - generic [ref=e14]:
+        - generic [ref=e15]: Admin
+        - generic [ref=e16]: ADMIN
+        - button "Logout" [ref=e17] [cursor=pointer]
+  - main [ref=e18]:
+    - generic [ref=e19]:
+      - heading "Inspections" [level=1] [ref=e20]
+      - button "+ New Inspection" [active] [ref=e22] [cursor=pointer]
+    - generic [ref=e23]:
+      - generic [ref=e24]:
+        - generic [ref=e25]: From
+        - textbox [ref=e26]
+      - generic [ref=e27]:
+        - generic [ref=e28]: To
+        - textbox [ref=e29]
+      - generic [ref=e30]:
+        - generic [ref=e31]: Turbine
+        - combobox [ref=e32]:
+          - option "All" [selected]
+          - option "Test"
+          - option "T-1000"
+      - generic [ref=e33]:
+        - generic [ref=e34]: Data Source
+        - combobox [ref=e35]:
+          - option "All" [selected]
+          - option "DRONE"
+          - option "MANUAL"
+      - generic [ref=e36]:
+        - button "Filter" [ref=e37] [cursor=pointer]
+        - button "Reset" [ref=e38] [cursor=pointer]
+    - table [ref=e42]:
+      - rowgroup [ref=e43]:
+        - row "Date Turbine Inspector Data Source Actions" [ref=e44]:
+          - columnheader "Date" [ref=e45]
+          - columnheader "Turbine" [ref=e46]
+          - columnheader "Inspector" [ref=e47]
+          - columnheader "Data Source" [ref=e48]
+          - columnheader "Actions" [ref=e49]
+      - rowgroup [ref=e50]:
+        - row "17/05/2026 Test Joe MANUAL Delete" [ref=e51] [cursor=pointer]:
+          - cell "17/05/2026" [ref=e52]
+          - cell "Test" [ref=e53]
+          - cell "Joe" [ref=e54]
+          - cell "MANUAL" [ref=e55]:
+            - generic [ref=e56]: MANUAL
+          - cell "Delete" [ref=e57]:
+            - button "Delete" [ref=e58]
+        - row "31/03/2026 T-1000 Rock DRONE Delete" [ref=e59] [cursor=pointer]:
+          - cell "31/03/2026" [ref=e60]
+          - cell "T-1000" [ref=e61]
+          - cell "Rock" [ref=e62]
+          - cell "DRONE" [ref=e63]:
+            - generic [ref=e64]: DRONE
+          - cell "Delete" [ref=e65]:
+            - button "Delete" [ref=e66]
+    - generic [ref=e69]:
+      - generic [ref=e70]:
+        - heading "New Inspection" [level=2] [ref=e71]
+        - button "×" [ref=e72] [cursor=pointer]
+      - generic [ref=e74]:
+        - generic [ref=e75]:
+          - generic [ref=e76]: Turbine *
+          - combobox [ref=e77]:
+            - option "Select turbine…" [selected]
+            - option "Test"
+            - option "T-1000"
+        - generic [ref=e78]:
+          - generic [ref=e79]: Date *
+          - textbox [ref=e80]
+        - generic [ref=e81]:
+          - generic [ref=e82]: Inspector Name
+          - textbox [ref=e83]
+        - generic [ref=e84]:
+          - generic [ref=e85]: Data Source
+          - combobox [ref=e86]:
+            - option "DRONE" [selected]
+            - option "MANUAL"
+        - generic [ref=e87]:
+          - generic [ref=e88]: Raw Package URL
+          - textbox [ref=e89]
+        - generic [ref=e90]:
+          - button "Cancel" [ref=e91] [cursor=pointer]
+          - button "Create" [ref=e92] [cursor=pointer]

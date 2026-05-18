@@ -1,0 +1,61 @@
+- generic [ref=e3]:
+  - navigation [ref=e4]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - generic [ref=e8]: TurbineOps
+        - generic [ref=e9]:
+          - link "Turbines" [ref=e10] [cursor=pointer]:
+            - /url: /turbines
+          - link "Inspections" [ref=e11] [cursor=pointer]:
+            - /url: /inspections
+          - link "Repair Plans" [ref=e12] [cursor=pointer]:
+            - /url: /repair-plans
+          - link "Admin" [ref=e13] [cursor=pointer]:
+            - /url: /admin
+      - generic [ref=e14]:
+        - generic [ref=e15]: Admin
+        - generic [ref=e16]: ADMIN
+        - button "Logout" [ref=e17] [cursor=pointer]
+  - main [ref=e18]:
+    - heading "Admin Panel" [level=1] [ref=e20]
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - paragraph [ref=e23]: "2"
+        - paragraph [ref=e24]: Turbines
+      - generic [ref=e25]:
+        - paragraph [ref=e26]: "2"
+        - paragraph [ref=e27]: Inspections
+      - generic [ref=e28]:
+        - paragraph [ref=e29]: "2"
+        - paragraph [ref=e30]: Repair Plans
+    - generic [ref=e31]:
+      - heading "Seeded Users" [level=2] [ref=e33]
+      - table [ref=e34]:
+        - rowgroup [ref=e35]:
+          - row "Name Email Role" [ref=e36]:
+            - columnheader "Name" [ref=e37]
+            - columnheader "Email" [ref=e38]
+            - columnheader "Role" [ref=e39]
+        - rowgroup [ref=e40]:
+          - row "Admin User admin@example.com ADMIN" [ref=e41]:
+            - cell "Admin User" [ref=e42]
+            - cell "admin@example.com" [ref=e43]
+            - cell "ADMIN" [ref=e44]:
+              - generic [ref=e45]: ADMIN
+          - row "Engineer User eng@example.com ENGINEER" [ref=e46]:
+            - cell "Engineer User" [ref=e47]
+            - cell "eng@example.com" [ref=e48]
+            - cell "ENGINEER" [ref=e49]:
+              - generic [ref=e50]: ENGINEER
+          - row "Viewer User viewer@example.com VIEWER" [ref=e51]:
+            - cell "Viewer User" [ref=e52]
+            - cell "viewer@example.com" [ref=e53]
+            - cell "VIEWER" [ref=e54]:
+              - generic [ref=e55]: VIEWER
+    - generic [ref=e56]:
+      - heading "Developer Tools" [level=2] [ref=e57]
+      - generic [ref=e58]:
+        - link "Swagger / OpenAPI Docs" [ref=e59] [cursor=pointer]:
+          - /url: /api/docs
+        - link "GraphQL Playground" [ref=e60] [cursor=pointer]:
+          - /url: /graphql

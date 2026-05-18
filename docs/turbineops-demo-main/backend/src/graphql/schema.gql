@@ -1,0 +1,144 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input CreateFindingDto {
+  category: FindingCategory!
+  estimatedCost: Float!
+  inspectionId: String!
+  notes: String
+  severity: Int!
+}
+
+input CreateInspectionDto {
+  dataSource: String!
+  date: String!
+  inspectorName: String
+  rawPackageUrl: String
+  turbineId: String!
+}
+
+input CreateTurbineDto {
+  lat: Float
+  lng: Float
+  manufacturer: String
+  mwRating: Float
+  name: String!
+}
+
+enum DataSource {
+  DRONE
+  MANUAL
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+input FilterInspectionDto {
+  dataSource: String
+  dateFrom: String
+  dateTo: String
+  turbineId: String
+}
+
+enum FindingCategory {
+  BLADE_DAMAGE
+  EROSION
+  LIGHTNING
+  UNKNOWN
+}
+
+type FindingEntity {
+  category: FindingCategory!
+  createdAt: DateTime!
+  estimatedCost: Float!
+  id: ID!
+  inspectionId: String!
+  notes: String
+  severity: Int!
+}
+
+type InspectionEntity {
+  createdAt: DateTime!
+  dataSource: DataSource!
+  date: DateTime!
+  id: ID!
+  inspectorName: String
+  rawPackageUrl: String
+  turbine: TurbineEntity
+  turbineId: String!
+}
+
+type Mutation {
+  createFinding(input: CreateFindingDto!): FindingEntity!
+  createInspection(input: CreateInspectionDto!): InspectionEntity!
+  createTurbine(input: CreateTurbineDto!): TurbineEntity!
+  deleteFinding(id: ID!): Boolean!
+  deleteInspection(id: ID!): Boolean!
+  deleteTurbine(id: ID!): Boolean!
+  generateRepairPlan(inspectionId: ID!): RepairPlanEntity!
+  updateFinding(id: ID!, input: UpdateFindingDto!): FindingEntity!
+  updateInspection(id: ID!, input: UpdateInspectionDto!): InspectionEntity!
+  updateTurbine(id: ID!, input: UpdateTurbineDto!): TurbineEntity!
+}
+
+enum Priority {
+  HIGH
+  LOW
+  MEDIUM
+}
+
+type Query {
+  findings(inspectionId: ID!, search: String): [FindingEntity!]!
+  healthz: String!
+  inspection(id: ID!): InspectionEntity!
+  inspections(filter: FilterInspectionDto): [InspectionEntity!]!
+  repairPlan(inspectionId: ID!): RepairPlanEntity!
+  turbine(id: ID!): TurbineEntity!
+  turbines: [TurbineEntity!]!
+}
+
+type RepairPlanEntity {
+  createdAt: DateTime!
+  id: ID!
+  inspectionId: String!
+  priority: Priority!
+  totalEstimatedCost: Float!
+}
+
+type TurbineEntity {
+  createdAt: DateTime!
+  id: ID!
+  lat: Float
+  lng: Float
+  manufacturer: String
+  mwRating: Float
+  name: String!
+  updatedAt: DateTime!
+}
+
+input UpdateFindingDto {
+  category: FindingCategory
+  estimatedCost: Float
+  inspectionId: String
+  notes: String
+  severity: Int
+}
+
+input UpdateInspectionDto {
+  dataSource: String
+  date: String
+  inspectorName: String
+  rawPackageUrl: String
+  turbineId: String
+}
+
+input UpdateTurbineDto {
+  lat: Float
+  lng: Float
+  manufacturer: String
+  mwRating: Float
+  name: String
+}

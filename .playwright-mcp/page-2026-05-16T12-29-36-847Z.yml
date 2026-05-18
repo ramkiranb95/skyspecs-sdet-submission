@@ -1,0 +1,19 @@
+- generic [ref=e5]:
+  - generic [ref=e6]:
+    - heading "TurbineOps" [level=1] [ref=e7]
+    - paragraph [ref=e8]: Sign in to your account
+  - generic [ref=e9]:
+    - generic [ref=e10]:
+      - generic [ref=e11]: Email
+      - textbox "Email" [active] [ref=e12]:
+        - /placeholder: admin@example.com
+    - generic [ref=e13]:
+      - generic [ref=e14]: Password
+      - textbox "Password" [ref=e15]:
+        - /placeholder: ••••••••
+    - button "Sign In" [ref=e16] [cursor=pointer]
+  - generic [ref=e17]:
+    - paragraph [ref=e18]: Demo credentials
+    - paragraph [ref=e19]: admin@example.com / admin123
+    - paragraph [ref=e20]: eng@example.com / engineer123
+    - paragraph [ref=e21]: viewer@example.com / viewer123

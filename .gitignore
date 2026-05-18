@@ -1,0 +1,26 @@
+
+# MCP config — contains API tokens, never commit
+.mcp.json
+
+# Environment variables — never commit secrets
+.env
+.env.local
+
+# Playwright / Allure — generated output, regenerate locally after cloning
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/allure-results/
+/allure-report/
+/docs/Deliverables/reports/allure-report/
+
+# Local backups before report refresh (not for commit)
+.local-backup/
+
+# Auth state files — contain JWT tokens, regenerated at runtime
+/auth/
+
+# macOS
+.DS_Store

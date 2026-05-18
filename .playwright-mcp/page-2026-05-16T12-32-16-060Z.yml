@@ -1,0 +1,388 @@
+- generic [active] [ref=e1]:
+  - img
+  - generic [ref=e3]:
+    - img [ref=e8]
+    - generic [ref=e43]:
+      - generic:
+        - img
+      - generic [ref=e44]:
+        - generic [ref=e48]:
+          - heading "TurbineOps API 1.0 OAS 3.0" [level=2] [ref=e50]:
+            - text: TurbineOps API
+            - generic [ref=e51]:
+              - generic [ref=e53]: "1.0"
+              - generic [ref=e55]: OAS 3.0
+          - paragraph [ref=e58]: Turbine → Inspection → Findings → Repair Plan
+        - button "Authorize" [ref=e62] [cursor=pointer]:
+          - generic [ref=e63]: Authorize
+          - img [ref=e64]
+        - generic [ref=e68]:
+          - generic [ref=e70]:
+            - heading "health Collapse operation" [level=3] [ref=e71] [cursor=pointer]:
+              - link "health" [ref=e72]:
+                - /url: "#/health"
+              - button "Collapse operation" [expanded] [ref=e73]:
+                - img [ref=e74]
+            - generic [ref=e80] [cursor=pointer]:
+              - button "GET /api/healthz" [ref=e81]:
+                - generic [ref=e82]: GET
+                - link "/api/healthz" [ref=e85]:
+                  - /url: "#/health/HealthController_check"
+                  - generic [ref=e86]:
+                    - text: /api
+                    - text: /healthz
+              - generic "Copy to clipboard"
+              - button "get /api/healthz" [ref=e89]:
+                - img [ref=e90]
+          - generic [ref=e93]:
+            - heading "auth Collapse operation" [level=3] [ref=e94] [cursor=pointer]:
+              - link "auth" [ref=e95]:
+                - /url: "#/auth"
+              - button "Collapse operation" [expanded] [ref=e96]:
+                - img [ref=e97]
+            - generic [ref=e103] [cursor=pointer]:
+              - button "POST /api/auth/login Login and receive JWT" [ref=e104]:
+                - generic [ref=e105]: POST
+                - generic [ref=e106]:
+                  - link "/api/auth/login" [ref=e108]:
+                    - /url: "#/auth/AuthController_login"
+                    - generic [ref=e109]:
+                      - text: /api
+                      - text: /auth
+                      - text: /login
+                  - generic [ref=e110]: Login and receive JWT
+              - generic "Copy to clipboard" [ref=e111]:
+                - img [ref=e112]
+              - button "post /api/auth/login" [ref=e115]:
+                - img [ref=e116]
+          - generic [ref=e119]:
+            - heading "turbines Collapse operation" [level=3] [ref=e120] [cursor=pointer]:
+              - link "turbines" [ref=e121]:
+                - /url: "#/turbines"
+              - button "Collapse operation" [expanded] [ref=e122]:
+                - img [ref=e123]
+            - generic [ref=e126]:
+              - generic [ref=e129] [cursor=pointer]:
+                - button "GET /api/turbines List all turbines" [ref=e130]:
+                  - generic [ref=e131]: GET
+                  - generic [ref=e132]:
+                    - link "/api/turbines" [ref=e134]:
+                      - /url: "#/turbines/TurbinesController_findAll"
+                      - generic [ref=e135]:
+                        - text: /api
+                        - text: /turbines
+                    - generic [ref=e136]: List all turbines
+                - generic "Copy to clipboard"
+                - button "authorization button unlocked" [ref=e139]:
+                  - img [ref=e140]
+                - button "get /api/turbines" [ref=e142]:
+                  - img [ref=e143]
+              - generic [ref=e147] [cursor=pointer]:
+                - button "POST /api/turbines Create turbine" [ref=e148]:
+                  - generic [ref=e149]: POST
+                  - generic [ref=e150]:
+                    - link "/api/turbines" [ref=e152]:
+                      - /url: "#/turbines/TurbinesController_create"
+                      - generic [ref=e153]:
+                        - text: /api
+                        - text: /turbines
+                    - generic [ref=e154]: Create turbine
+                - generic "Copy to clipboard"
+                - button "authorization button unlocked" [ref=e157]:
+                  - img [ref=e158]
+                - button "post /api/turbines" [ref=e160]:
+                  - img [ref=e161]
+              - generic [ref=e165] [cursor=pointer]:
+                - 'button "GET /api/turbines/{id} Get turbine by id" [ref=e166]':
+                  - generic [ref=e167]: GET
+                  - generic [ref=e168]:
+                    - 'link "/api/turbines/{id}" [ref=e170]':
+                      - /url: "#/turbines/TurbinesController_findOne"
+                      - generic [ref=e171]:
+                        - text: /api
+                        - text: /turbines
+                        - text: "/{id}"
+                    - generic [ref=e172]: Get turbine by id
+                - generic "Copy to clipboard"
+                - button "authorization button unlocked" [ref=e175]:
+                  - img [ref=e176]
+                - 'button "get /api/turbines/{id}" [ref=e178]':
+                  - img [ref=e179]
+              - generic [ref=e183] [cursor=pointer]:
+                - 'button "PUT /api/turbines/{id} Update turbine" [ref=e184]':
+                  - generic [ref=e185]: PUT
+                  - generic [ref=e186]:
+                    - 'link "/api/turbines/{id}" [ref=e188]':
+                      - /url: "#/turbines/TurbinesController_update"
+                      - generic [ref=e189]:
+                        - text: /api
+                        - text: /turbines
+                        - text: "/{id}"
+                    - generic [ref=e190]: Update turbine
+                - generic "Copy to clipboard"
+                - button "authorization button unlocked" [ref=e193]:
+                  - img [ref=e194]
+                - 'button "put /api/turbines/{id}" [ref=e196]':
+                  - img [ref=e197]
+              - generic [ref=e201] [cursor=pointer]:
+                - 'button "DELETE /api/turbines/{id} Delete turbine" [ref=e202]':
+                  - generic [ref=e203]: DELETE
+                  - generic [ref=e204]:
+                    - 'link "/api/turbines/{id}" [ref=e206]':
+                      - /url: "#/turbines/TurbinesController_remove"
+                      - generic [ref=e207]:
+                        - text: /api
+                        - text: /turbines
+                        - text: "/{id}"
+                    - generic [ref=e208]: Delete turbine
+                - generic "Copy to clipboard"
+                - button "authorization button unlocked" [ref=e211]:
+                  - img [ref=e212]
+                - 'button "delete /api/turbines/{id}" [ref=e214]':
+                  - img [ref=e215]
+          - generic [ref=e218]:
+            - heading "inspections Collapse operation" [level=3] [ref=e219] [cursor=pointer]:
+              - link "inspections" [ref=e220]:
+                - /url: "#/inspections"
+              - button "Collapse operation" [expanded] [ref=e221]:
+                - img [ref=e222]
+            - generic [ref=e225]:
+              - generic [ref=e228] [cursor=pointer]:
+                - button "GET /api/inspections List inspections with optional filters (date range, turbine, dataSource)" [ref=e229]:
+                  - generic [ref=e230]: GET
+                  - generic [ref=e231]:
+                    - link "/api/inspections" [ref=e233]:
+                      - /url: "#/inspections/InspectionsController_findAll"
+                      - generic [ref=e234]:
+                        - text: /api
+                        - text: /inspections
+                    - generic [ref=e235]: List inspections with optional filters (date range, turbine, dataSource)
+                - generic "Copy to clipboard"
+                - button "authorization button unlocked" [ref=e238]:
+                  - img [ref=e239]
+                - button "get /api/inspections" [ref=e241]:
+                  - img [ref=e242]
+              - generic [ref=e246] [cursor=pointer]:
+                - button "POST /api/inspections Create inspection (rejects duplicate turbine + date)" [ref=e247]:
+                  - generic [ref=e248]: POST
+                  - generic [ref=e249]:
+                    - link "/api/inspections" [ref=e251]:
+                      - /url: "#/inspections/InspectionsController_create"
+                      - generic [ref=e252]:
+                        - text: /api
+                        - text: /inspections
+                    - generic [ref=e253]: Create inspection (rejects duplicate turbine + date)
+                - generic "Copy to clipboard"
+                - button "authorization button unlocked" [ref=e256]:
+                  - img [ref=e257]
+                - button "post /api/inspections" [ref=e259]:
+                  - img [ref=e260]
+              - generic [ref=e264] [cursor=pointer]:
+                - 'button "GET /api/inspections/{id} Get inspection by id (includes findings and repair plan)" [ref=e265]':
+                  - generic [ref=e266]: GET
+                  - generic [ref=e267]:
+                    - 'link "/api/inspections/{id}" [ref=e269]':
+                      - /url: "#/inspections/InspectionsController_findOne"
+                      - generic [ref=e270]:
+                        - text: /api
+                        - text: /inspections
+                        - text: "/{id}"
+                    - generic [ref=e271]: Get inspection by id (includes findings and repair plan)
+                - generic "Copy to clipboard"
+                - button "authorization button unlocked" [ref=e274]:
+                  - img [ref=e275]
+                - 'button "get /api/inspections/{id}" [ref=e277]':
+                  - img [ref=e278]
+              - generic [ref=e282] [cursor=pointer]:
+                - 'button "PUT /api/inspections/{id} Update inspection" [ref=e283]':
+                  - generic [ref=e284]: PUT
+                  - generic [ref=e285]:
+                    - 'link "/api/inspections/{id}" [ref=e287]':
+                      - /url: "#/inspections/InspectionsController_update"
+                      - generic [ref=e288]:
+                        - text: /api
+                        - text: /inspections
+                        - text: "/{id}"
+                    - generic [ref=e289]: Update inspection
+                - generic "Copy to clipboard"
+                - button "authorization button unlocked" [ref=e292]:
+                  - img [ref=e293]
+                - 'button "put /api/inspections/{id}" [ref=e295]':
+                  - img [ref=e296]
+              - generic [ref=e300] [cursor=pointer]:
+                - 'button "DELETE /api/inspections/{id} Delete inspection" [ref=e301]':
+                  - generic [ref=e302]: DELETE
+                  - generic [ref=e303]:
+                    - 'link "/api/inspections/{id}" [ref=e305]':
+                      - /url: "#/inspections/InspectionsController_remove"
+                      - generic [ref=e306]:
+                        - text: /api
+                        - text: /inspections
+                        - text: "/{id}"
+                    - generic [ref=e307]: Delete inspection
+                - generic "Copy to clipboard"
+                - button "authorization button unlocked" [ref=e310]:
+                  - img [ref=e311]
+                - 'button "delete /api/inspections/{id}" [ref=e313]':
+                  - img [ref=e314]
+          - generic [ref=e317]:
+            - heading "findings Collapse operation" [level=3] [ref=e318] [cursor=pointer]:
+              - link "findings" [ref=e319]:
+                - /url: "#/findings"
+              - button "Collapse operation" [expanded] [ref=e320]:
+                - img [ref=e321]
+            - generic [ref=e324]:
+              - generic [ref=e327] [cursor=pointer]:
+                - 'button "GET /api/inspections/{inspectionId}/findings List findings for an inspection (text search on notes)" [ref=e328]':
+                  - generic [ref=e329]: GET
+                  - generic [ref=e330]:
+                    - 'link "/api/inspections/{inspectionId}/findings" [ref=e332]':
+                      - /url: "#/findings/FindingsController_findAll"
+                      - generic [ref=e333]:
+                        - text: /api
+                        - text: /inspections
+                        - text: "/{inspectionId}"
+                        - text: /findings
+                    - generic [ref=e334]: List findings for an inspection (text search on notes)
+                - generic "Copy to clipboard"
+                - button "authorization button unlocked" [ref=e337]:
+                  - img [ref=e338]
+                - 'button "get /api/inspections/{inspectionId}/findings" [ref=e340]':
+                  - img [ref=e341]
+              - generic [ref=e345] [cursor=pointer]:
+                - 'button "POST /api/inspections/{inspectionId}/findings Add finding to inspection (enforces severity rule)" [ref=e346]':
+                  - generic [ref=e347]: POST
+                  - generic [ref=e348]:
+                    - 'link "/api/inspections/{inspectionId}/findings" [ref=e350]':
+                      - /url: "#/findings/FindingsController_create"
+                      - generic [ref=e351]:
+                        - text: /api
+                        - text: /inspections
+                        - text: "/{inspectionId}"
+                        - text: /findings
+                    - generic [ref=e352]: Add finding to inspection (enforces severity rule)
+                - generic "Copy to clipboard"
+                - button "authorization button unlocked" [ref=e355]:
+                  - img [ref=e356]
+                - 'button "post /api/inspections/{inspectionId}/findings" [ref=e358]':
+                  - img [ref=e359]
+              - generic [ref=e363] [cursor=pointer]:
+                - 'button "PUT /api/findings/{id} Update finding" [ref=e364]':
+                  - generic [ref=e365]: PUT
+                  - generic [ref=e366]:
+                    - 'link "/api/findings/{id}" [ref=e368]':
+                      - /url: "#/findings/FindingsController_update"
+                      - generic [ref=e369]:
+                        - text: /api
+                        - text: /findings
+                        - text: "/{id}"
+                    - generic [ref=e370]: Update finding
+                - generic "Copy to clipboard"
+                - button "authorization button unlocked" [ref=e373]:
+                  - img [ref=e374]
+                - 'button "put /api/findings/{id}" [ref=e376]':
+                  - img [ref=e377]
+              - generic [ref=e381] [cursor=pointer]:
+                - 'button "DELETE /api/findings/{id} Delete finding" [ref=e382]':
+                  - generic [ref=e383]: DELETE
+                  - generic [ref=e384]:
+                    - 'link "/api/findings/{id}" [ref=e386]':
+                      - /url: "#/findings/FindingsController_remove"
+                      - generic [ref=e387]:
+                        - text: /api
+                        - text: /findings
+                        - text: "/{id}"
+                    - generic [ref=e388]: Delete finding
+                - generic "Copy to clipboard"
+                - button "authorization button unlocked" [ref=e391]:
+                  - img [ref=e392]
+                - 'button "delete /api/findings/{id}" [ref=e394]':
+                  - img [ref=e395]
+          - generic [ref=e398]:
+            - heading "repair-plans Collapse operation" [level=3] [ref=e399] [cursor=pointer]:
+              - link "repair-plans" [ref=e400]:
+                - /url: "#/repair-plans"
+              - button "Collapse operation" [expanded] [ref=e401]:
+                - img [ref=e402]
+            - generic [ref=e405]:
+              - generic [ref=e408] [cursor=pointer]:
+                - button "GET /api/events SSE stream — fires plan_generated event when a repair plan is created" [ref=e409]:
+                  - generic [ref=e410]: GET
+                  - generic [ref=e411]:
+                    - link "/api/events" [ref=e413]:
+                      - /url: "#/repair-plans/RepairPlansController_sse"
+                      - generic [ref=e414]:
+                        - text: /api
+                        - text: /events
+                    - generic [ref=e415]: SSE stream — fires plan_generated event when a repair plan is created
+                - generic "Copy to clipboard"
+                - button "get /api/events" [ref=e418]:
+                  - img [ref=e419]
+              - generic [ref=e423] [cursor=pointer]:
+                - button "GET /api/repair-plans List all repair plans" [ref=e424]:
+                  - generic [ref=e425]: GET
+                  - generic [ref=e426]:
+                    - link "/api/repair-plans" [ref=e428]:
+                      - /url: "#/repair-plans/RepairPlansController_findAll"
+                      - generic [ref=e429]:
+                        - text: /api
+                        - text: /repair-plans
+                    - generic [ref=e430]: List all repair plans
+                - generic "Copy to clipboard"
+                - button "authorization button unlocked" [ref=e433]:
+                  - img [ref=e434]
+                - button "get /api/repair-plans" [ref=e436]:
+                  - img [ref=e437]
+              - generic [ref=e441] [cursor=pointer]:
+                - 'button "POST /api/repair-plans/{inspectionId}/generate Generate repair plan for an inspection (fires SSE event)" [ref=e442]':
+                  - generic [ref=e443]: POST
+                  - generic [ref=e444]:
+                    - 'link "/api/repair-plans/{inspectionId}/generate" [ref=e446]':
+                      - /url: "#/repair-plans/RepairPlansController_generate"
+                      - generic [ref=e447]:
+                        - text: /api
+                        - text: /repair-plans
+                        - text: "/{inspectionId}"
+                        - text: /generate
+                    - generic [ref=e448]: Generate repair plan for an inspection (fires SSE event)
+                - generic "Copy to clipboard"
+                - button "authorization button unlocked" [ref=e451]:
+                  - img [ref=e452]
+                - 'button "post /api/repair-plans/{inspectionId}/generate" [ref=e454]':
+                  - img [ref=e455]
+              - generic [ref=e459] [cursor=pointer]:
+                - 'button "GET /api/repair-plans/{inspectionId} Get repair plan for an inspection" [ref=e460]':
+                  - generic [ref=e461]: GET
+                  - generic [ref=e462]:
+                    - 'link "/api/repair-plans/{inspectionId}" [ref=e464]':
+                      - /url: "#/repair-plans/RepairPlansController_findOne"
+                      - generic [ref=e465]:
+                        - text: /api
+                        - text: /repair-plans
+                        - text: "/{inspectionId}"
+                    - generic [ref=e466]: Get repair plan for an inspection
+                - generic "Copy to clipboard"
+                - button "authorization button unlocked" [ref=e469]:
+                  - img [ref=e470]
+                - 'button "get /api/repair-plans/{inspectionId}" [ref=e472]':
+                  - img [ref=e473]
+        - generic [ref=e477]:
+          - heading "Schemas" [level=4] [ref=e478] [cursor=pointer]:
+            - button "Schemas" [expanded] [ref=e479]:
+              - generic [ref=e480]: Schemas
+              - img [ref=e481]
+          - generic [ref=e483]:
+            - button "LoginDto" [ref=e486] [cursor=pointer]:
+              - generic [ref=e488]: LoginDto
+            - button "CreateTurbineDto" [ref=e492] [cursor=pointer]:
+              - generic [ref=e494]: CreateTurbineDto
+            - button "UpdateTurbineDto" [ref=e498] [cursor=pointer]:
+              - generic [ref=e500]: UpdateTurbineDto
+            - button "CreateInspectionDto" [ref=e504] [cursor=pointer]:
+              - generic [ref=e506]: CreateInspectionDto
+            - button "UpdateInspectionDto" [ref=e510] [cursor=pointer]:
+              - generic [ref=e512]: UpdateInspectionDto
+            - button "CreateFindingDto" [ref=e516] [cursor=pointer]:
+              - generic [ref=e518]: CreateFindingDto
+            - button "UpdateFindingDto" [ref=e522] [cursor=pointer]:
+              - generic [ref=e524]: UpdateFindingDto

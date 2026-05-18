@@ -1,0 +1,48 @@
+- generic [ref=e3]:
+  - navigation [ref=e4]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - generic [ref=e8]: TurbineOps
+        - generic [ref=e9]:
+          - link "Turbines" [ref=e10] [cursor=pointer]:
+            - /url: /turbines
+          - link "Inspections" [ref=e11] [cursor=pointer]:
+            - /url: /inspections
+          - link "Repair Plans" [ref=e12] [cursor=pointer]:
+            - /url: /repair-plans
+          - link "Admin" [ref=e13] [cursor=pointer]:
+            - /url: /admin
+      - generic [ref=e14]:
+        - generic [ref=e15]: Admin
+        - generic [ref=e16]: ADMIN
+        - button "Logout" [ref=e17] [cursor=pointer]
+  - main [ref=e18]:
+    - heading "Repair Plans" [level=1] [ref=e20]
+    - generic [ref=e21]:
+      - button "All" [ref=e22] [cursor=pointer]
+      - button "HIGH" [ref=e23] [cursor=pointer]
+      - button "MEDIUM" [ref=e24] [cursor=pointer]
+      - button "LOW" [ref=e25] [cursor=pointer]
+    - table [ref=e27]:
+      - rowgroup [ref=e28]:
+        - row "Turbine Inspection Date Priority Total Cost Generated" [ref=e29]:
+          - columnheader "Turbine" [ref=e30]
+          - columnheader "Inspection Date" [ref=e31]
+          - columnheader "Priority" [ref=e32]
+          - columnheader "Total Cost" [ref=e33]
+          - columnheader "Generated" [ref=e34]
+      - rowgroup [ref=e35]:
+        - row "T-1000 31/03/2026 LOW $39,487,598,473,598,350,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000 16/05/2026, 12:06:23" [ref=e36] [cursor=pointer]:
+          - cell "T-1000" [ref=e37]
+          - cell "31/03/2026" [ref=e38]
+          - cell "LOW" [ref=e39]:
+            - generic [ref=e40]: LOW
+          - cell "$39,487,598,473,598,350,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000" [ref=e41]
+          - cell "16/05/2026, 12:06:23" [ref=e42]
+        - row "Test 17/05/2026 HIGH $32,322,366 16/05/2026, 12:05:27" [ref=e43] [cursor=pointer]:
+          - cell "Test" [ref=e44]
+          - cell "17/05/2026" [ref=e45]
+          - cell "HIGH" [ref=e46]:
+            - generic [ref=e47]: HIGH
+          - cell "$32,322,366" [ref=e48]
+          - cell "16/05/2026, 12:05:27" [ref=e49]

@@ -1,0 +1,42 @@
+- generic [ref=e3]:
+  - navigation [ref=e4]:
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - generic [ref=e8]: TurbineOps
+        - generic [ref=e9]:
+          - link "Turbines" [ref=e10] [cursor=pointer]:
+            - /url: /turbines
+          - link "Inspections" [ref=e11] [cursor=pointer]:
+            - /url: /inspections
+          - link "Repair Plans" [ref=e12] [cursor=pointer]:
+            - /url: /repair-plans
+          - link "Admin" [ref=e13] [cursor=pointer]:
+            - /url: /admin
+      - generic [ref=e14]:
+        - generic [ref=e15]: Admin
+        - generic [ref=e16]: ADMIN
+        - button "Logout" [ref=e17] [cursor=pointer]
+  - main [ref=e18]:
+    - generic [ref=e19]:
+      - heading "Inspections" [level=1] [ref=e20]
+      - button "+ New Inspection" [ref=e22] [cursor=pointer]
+    - generic [ref=e23]:
+      - generic [ref=e24]:
+        - generic [ref=e25]: From
+        - textbox [ref=e26]
+      - generic [ref=e27]:
+        - generic [ref=e28]: To
+        - textbox [ref=e29]
+      - generic [ref=e30]:
+        - generic [ref=e31]: Turbine
+        - combobox [ref=e32]:
+          - option "All" [selected]
+      - generic [ref=e33]:
+        - generic [ref=e34]: Data Source
+        - combobox [ref=e35]:
+          - option "All" [selected]
+          - option "DRONE"
+          - option "MANUAL"
+      - generic [ref=e36]:
+        - button "Filter" [ref=e37] [cursor=pointer]
+        - button "Reset" [ref=e38] [cursor=pointer]
