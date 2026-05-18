@@ -22,5 +22,14 @@ node_modules/
 # Auth state files — contain JWT tokens, regenerated at runtime
 /auth/
 
+# GitHub Actions — requires workflow scope; add back after re-login with scope
+.github/
+
+# Playwright MCP session logs
+.playwright-mcp/
+
+# Claude Code local settings
+.claude/settings.local.json
+
 # macOS
 .DS_Store
